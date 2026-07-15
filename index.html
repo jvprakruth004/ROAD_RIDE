@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JVP Roads - License Training Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <h1>JVP Roads License Trainer</h1>
+        <p>Follow traffic signals, speed limits, and lane rules to pass.</p>
+      </header>
+
+      <main class="main-layout">
+        <section class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="540" aria-label="Driving simulator"></canvas>
+          <div class="touch-controls" id="touchControls">
+            <button data-action="left" aria-label="Steer left">Left</button>
+            <button data-action="brake" aria-label="Brake">Brake</button>
+            <button data-action="accel" aria-label="Accelerate">Accel</button>
+            <button data-action="right" aria-label="Steer right">Right</button>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <h2>Session Status</h2>
+          <ul>
+            <li>Speed: <strong id="speedValue">0</strong> km/h</li>
+            <li>Score: <strong id="scoreValue">0</strong></li>
+            <li>Violations: <strong id="violationsValue">0</strong></li>
+            <li>License Status: <strong id="licenseStatus">PASSING</strong></li>
+          </ul>
+
+          <h3>Training Scenario</h3>
+          <label class="field-label" for="scenarioSelect">Choose mode</label>
+          <select id="scenarioSelect">
+            <option value="traffic">Traffic Signals and Rules</option>
+            <option value="parallel">Parallel Parking Test</option>
+            <option value="hill">Hill Start Test</option>
+            <option value="reverse">Reverse Track Test</option>
+          </select>
+
+          <h3>Current Instruction</h3>
+          <p id="instructionText">Drive safely and stay in your lane.</p>
+
+          <h3>Examiner Report</h3>
+          <ul>
+            <li>Minor Faults: <strong id="minorFaultsValue">0</strong></li>
+            <li>Major Faults: <strong id="majorFaultsValue">0</strong></li>
+            <li>Final Grade: <strong id="finalGradeValue">PASS</strong></li>
+          </ul>
+          <p id="reportSummary">No faults recorded yet.</p>
+
+          <h3>Controls</h3>
+          <p>Keyboard:</p>
+          <ul>
+            <li>W / Up Arrow: Accelerate</li>
+            <li>S / Down Arrow: Brake / Reverse</li>
+            <li>A,D / Left,Right: Steering</li>
+            <li>Q / E: Left or Right Indicator</li>
+            <li>C: Cancel Indicator</li>
+            <li>R: Restart</li>
+          </ul>
+
+          <button id="completeBtn" type="button">Complete and Grade</button>
+          <button id="restartBtn" type="button">Restart Session</button>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
